@@ -1,0 +1,10 @@
+euler_angles:
+- -1.104228342227972
+- -0.2234060004428667
+- -92.23929422671743
+pose_visualization_dir: eye_hand_data/data20250723094416/validation_20250723_100910/pose_visualization
+translation_vector:
+- -70.43326166869537
+- 27.568586583532504
+- 111.75639246281885
+validation_dir: eye_hand_data/data20250723094416/validation_20250723_100910
