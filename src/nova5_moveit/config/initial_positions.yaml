@@ -1,0 +1,16 @@
+# Default initial positions for nova5_robot's ros2_control fake system
+         
+initial_positions:
+  # joint1: 0.0
+  # joint2: 0.0
+  # joint3: 0.0
+  # joint4: 0.0
+  # joint5: 0.0
+  # joint6: 0.0
+
+  joint1: -2.8900021382678145
+  joint2: 0.002540176267608642
+  joint3: -1.8608002765350569
+  joint4: 0.2876354143651657
+  joint5: -1.5712457084262847
+  joint6: 1.3219012102453003

@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+
+<robot name="system" xmlns:xacro="http://ros.org/wiki/xacro" >
+
+    <xacro:include filename="$(find nova5)/urdf/arm/nova5_robot.xacro" />
+    <xacro:include filename="$(find nova5)/urdf/frame/door_frame.xacro" />
+
+    <!-- 转接板 -->
+    <xacro:include filename="$(find nova5)/urdf/gripper/adapter.xacro"/>
+    <joint name="adapter_arm_joint" type="fixed">
+        <parent link="Link6"/>
+        <child link="adapter_link"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+    <!-- <xacro:jxs_adapter prefix="gripper_" parent="Link6"/> -->
+
+    <!-- 夹爪 -->
+    <xacro:include filename="$(find nova5)/urdf/gripper/RG52_050.xacro"/>
+    <joint name="gripper_base_joint" type="fixed">
+        <parent link="adapter_link"/>
+        <child link="gripper_base_link"/>
+        <origin xyz="0 0 0.0241" rpy="0 0 0"/>
+    </joint>
+    <!-- <xacro:rg52_gripper prefix="gripper_" parent="gripper_plate2"/> -->
+
+
+
+    <joint name="arm_mount_joint" type="fixed">
+        <parent link="base_frame_link"/>
+        <child link="base_link"/>
+        <origin xyz="0 0 0.026" rpy="0 0 1.570796327"/>
+    </joint>
+
+    <link name='world' />
+    <joint name="world_joint" type="fixed">
+        <origin xyz="0 0 1.625" rpy="3.141592654 0 0" />
+        <parent link="world" />
+        <child link="base_frame_link" />
+    </joint>
+
+    <xacro:include filename="$(find nova5)/urdf/obstacle/box_0.xacro" />
+    <joint name="box_0_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="box_0_link"/>
+        <!-- <origin xyz="0 0 0" rpy="3.141592654 0 1.570796327"/> -->
+        <origin xyz="0.449 0.019 0.985" rpy="3.126 0.002 -1.5376"/>
+    </joint>
+
+    <xacro:include filename="$(find nova5)/urdf/obstacle/box_1.xacro" />
+    <joint name="box_1_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="box_1_link"/>
+        <!-- <origin xyz="0 0 0" rpy="3.141592654 0 1.570796327"/> -->
+        <origin xyz="-0.455 0.018 0.960" rpy="-3.1389657 0.0040567 1.5606546"/>
+    </joint>
+
+
+    <!-- <xacro:include filename="$(find nova5)/urdf/arm/nova5_ros2_control.xacro" />
+    <xacro:nova5_robot_ros2_control name="FakeSystem"/> -->
+
+    
+<!-- 
+    <gazebo>
+        <plugin name="odom_publisher" filename="libgazebo_ros_p3d.so">
+            <bodyName>agv_base_link</bodyName>
+            <frameName>world</frameName>
+            <topicName>/agv/odom</topicName>
+            <updateRate>30.0</updateRate>
+        </plugin>
+    </gazebo>
+
+    <gazebo>
+        <plugin name="trajectory_visualizer" filename="libtrajectory_visualizer.so">
+            <target_link>link_7</target_link>
+            <reference_frame>world</reference_frame>
+            <line_width>0.02</line_width>
+        </plugin>
+    </gazebo> -->
+
+</robot>

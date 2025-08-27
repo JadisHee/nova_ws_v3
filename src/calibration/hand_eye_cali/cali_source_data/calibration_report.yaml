@@ -1,0 +1,10 @@
+euler_angles:
+- -0.8359548795421493
+- -0.002687277994780288
+- -91.80487174963255
+pose_visualization_dir: /home/rxx/hmx/nova_ws_v3/src/calibration/hand_eye_cali/cali_source_data/validation/pose_visualization
+trans_vector:
+- -70.18306139359622
+- 27.561927141304594
+- 111.164433178644
+validation_dir: /home/rxx/hmx/nova_ws_v3/src/calibration/hand_eye_cali/cali_source_data/validation
